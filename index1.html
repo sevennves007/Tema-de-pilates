@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio +Pilates | Evolua Mente e Corpo</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#fea304",
+                        secondary: "#125a44",
+                        accent: "#37192c",
+                        textMain: "#220315",
+                        brandSoft: "#909320",
+                    },
+                    fontFamily: {
+                        sans: ["'Plus Jakarta Sans'", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+        }
+        
+        /* Animações suaves */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Smooth scroll offset para navbar fixa */
+        html {
+            scroll-padding-top: 80px;
+        }
+        
+        /* Hover effects */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-textMain dark:text-slate-200 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 slide-in">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i class="bi bi-heart-pulse-fill text-xl"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-textMain dark:text-white">+Pilates</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8 font-medium">
+                    <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="hover:text-primary transition-colors">Sobre</a>
+                    <a href="#services" class="hover:text-primary transition-colors">Serviços</a>
+                    <a href="#plans" class="hover:text-primary transition-colors">Planos</a>
+                    <a href="#testimonials" class="hover:text-primary transition-colors">Depoimentos</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle dark mode">
+                        <i class="bi bi-moon-stars-fill text-xl text-slate-600 dark:text-slate-400"></i>
+                    </button>
+
+                    <!-- CTA Button -->
+                    <a href="#contact" class="hidden sm:block bg-primary hover:bg-orange-500 text-white px-4 lg:px-6 py-2.5 rounded-full font-semibold transition-all shadow-md hover:shadow-lg active:scale-95 text-sm whitespace-nowrap">
+                        Agende Aula
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle menu">
+                        <i class="bi bi-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-full sm:w-80 h-screen bg-white dark:bg-slate-900 shadow-2xl lg:hidden overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+                            <i class="bi bi-heart-pulse-fill text-xl"></i>
+                        </div>
+                        <span class="text-xl font-extrabold">+Pilates</span>
+                    </div>
+                    <button id="closeMobileMenu" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="bi bi-x-lg text-xl"></i>
+                    </button>
+                </div>
+
+                <nav class="flex flex-col gap-4">
+                    <a href="#home" class="mobile-menu-link text-lg font-medium hover:text-primary transition-colors py-2">Home</a>
+                    <a href="#about" class="mobile-menu-link text-lg font-medium hover:text-primary transition-colors py-2">Sobre</a>
+                    <a href="#services" class="mobile-menu-link text-lg font-medium hover:text-primary transition-colors py-2">Serviços</a>
+                    <a href="#plans" class="mobile-menu-link text-lg font-medium hover:text-primary transition-colors py-2">Planos</a>
+                    <a href="#testimonials" class="mobile-menu-link text-lg font-medium hover:text-primary transition-colors py-2">Depoimentos</a>
+                    <a href="#contact" class="mobile-menu-link bg-primary text-white px-6 py-3 rounded-xl font-semibold text-center mt-4 hover:bg-orange-500 transition-colors">
+                        Agende Agora
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="pt-28 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- Content -->
+            <div class="order-2 lg:order-1 space-y-6 sm:space-y-8 fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-primary font-bold text-xs uppercase tracking-widest border border-orange-100 dark:border-orange-800">
+                    <i class="bi bi-stars"></i>
+                    Boutique Health Center
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight text-textMain dark:text-white">
+                    Evolua sua <span class="text-secondary dark:text-brandSoft">mente e corpo</span> no Studio +Pilates
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+                    Um ambiente acolhedor, inclusivo e profissional para sua jornada de bem-estar. Sinta a diferença de um atendimento personalizado.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+                        Comece Agora
+                    </button>
+                    <button class="bg-slate-100 dark:bg-slate-800 text-textMain dark:text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <i class="bi bi-play-circle-fill"></i>
+                        Ver Studio
+                    </button>
+                </div>
+
+                <!-- Social Proof -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <img alt="Cliente satisfeito" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://i.pravatar.cc/150?img=1">
+                        <img alt="Cliente satisfeito" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://i.pravatar.cc/150?img=5">
+                        <img alt="Cliente satisfeito" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://i.pravatar.cc/150?img=9">
+                    </div>
+                    <div class="text-sm">
+                        <div class="flex text-yellow-500 mb-1">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="font-semibold text-textMain dark:text-white">+500 Alunos satisfeitos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="order-1 lg:order-2 slide-in">
+                <div class="relative">
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-secondary/10 dark:bg-secondary/20 rounded-full blur-3xl -z-10"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-primary/10 dark:bg-primary/20 rounded-full blur-3xl -z-10"></div>
+                    
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border-4 sm:border-8 border-white dark:border-slate-800">
+                        <img alt="Studio Pilates Interior" class="w-full h-64 sm:h-96 lg:h-[500px] object-cover" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80">
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-4 sm:bottom-6 -left-4 sm:-left-6 bg-white dark:bg-slate-800 p-3 sm:p-4 rounded-2xl shadow-xl flex items-center gap-3 sm:gap-4 border border-slate-100 dark:border-slate-700 animate-bounce">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-full flex items-center justify-center text-white">
+                            <i class="bi bi-check-circle-fill text-xl sm:text-2xl"></i>
+                        </div>
+                        <div class="text-textMain dark:text-white">
+                            <p class="font-bold text-xs sm:text-sm">Agenda Aberta</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Últimas vagas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-24 bg-brandSoft/10 dark:bg-brandSoft/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <!-- Image -->
+            <div class="relative fade-in">
+                <img alt="Professora Nicoly" class="rounded-3xl shadow-2xl z-10 relative w-full h-auto" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80">
+                <div class="absolute -bottom-6 -right-6 w-full h-full bg-brandSoft rounded-3xl -z-10"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="space-y-6 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-textMain dark:text-white">Conheça a Professora Nicoly e nossa Missão</h2>
+                <div class="w-20 h-1.5 bg-brandSoft rounded-full"></div>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                    No Studio +Pilates, acreditamos que o movimento é para todos. Sob a liderança da Professora Nicoly, criamos um espaço onde a técnica rigorosa se une ao acolhimento.
+                </p>
+
+                <div class="grid gap-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-sm text-secondary">
+                            <i class="bi bi-people-fill text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Cultura Inclusiva</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Espaço orgulhosamente LGBTQ+ friendly e inclusivo para todos os corpos.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-sm text-secondary">
+                            <i class="bi bi-award-fill text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Equipamentos Premium</h4>
+                            <p class="text-slate-500 dark:text-slate-400">Infraestrutura de ponta com as melhores marcas de equipamentos de Pilates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16 space-y-4 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-textMain dark:text-white">Nossas Modalidades</h2>
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Oferecemos diferentes abordagens para atender seus objetivos específicos.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Service Card 1 -->
+                <div class="card-hover group bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                    <div class="w-14 h-14 bg-secondary/10 dark:bg-secondary/20 text-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-person-workspace text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4">Pilates Aparelhos</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6">Utilize o Reformer, Cadillac e Chair para um treino completo com resistência controlada.</p>
+                    <a href="#" class="text-secondary font-bold inline-flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Saiba mais <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="card-hover group bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                    <div class="w-14 h-14 bg-accent/10 dark:bg-accent/20 text-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-yoga text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4">Mat Pilates</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6">Trabalhe a força do core e flexibilidade usando o peso do corpo e acessórios de solo.</p>
+                    <a href="#" class="text-accent font-bold inline-flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Saiba mais <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="card-hover group bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm sm:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 bg-primary/10 dark:bg-primary/20 text-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-heart-pulse text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4">Reabilitação</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6">Foco especial em patologias de coluna e recuperação de lesões com cuidado clínico.</p>
+                    <a href="#" class="text-primary font-bold inline-flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Saiba mais <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
+                <div class="space-y-4 fade-in">
+                    <div class="flex items-center gap-2 text-primary font-bold">
+                        <i class="bi bi-google"></i>
+                        Avaliações 5 estrelas
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-textMain dark:text-white">O que dizem nossos alunos</h2>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 flex items-center gap-4 fade-in">
+                    <div class="text-right">
+                        <p class="font-bold text-sm sm:text-base">Google Reviews</p>
+                        <p class="text-xs text-slate-500">128 avaliações</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold text-lg">5.0</div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="card-hover bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <div class="flex text-yellow-400 mb-4 text-lg">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-6">"O Studio é incrível! A Nicoly é uma profissional extremamente atenciosa e o ambiente é super acolhedor. Minhas dores nas costas sumiram em 2 meses."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Mariana Silva" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="font-bold text-sm">Mariana Silva</p>
+                            <p class="text-xs text-slate-500">Aluna há 1 ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="card-hover bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <div class="flex text-yellow-400 mb-4 text-lg">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-6">"Adoro a energia daqui. Como parte da comunidade LGBTQ+, me sinto super respeitado e acolhido. Infraestrutura impecável."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=13" alt="Ricardo Mendes" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="font-bold text-sm">Ricardo Mendes</p>
+                            <p class="text-xs text-slate-500">Aluno há 6 meses</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="card-hover bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 sm:col-span-2 lg:col-span-1">
+                    <div class="flex text-yellow-400 mb-4 text-lg">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 italic mb-6">"Profissionais de excelência. Faço pilates para reabilitação e o cuidado da equipe é sensacional. Recomendo muito!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=20" alt="Juliana Costa" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="font-bold text-sm">Juliana Costa</p>
+                            <p class="text-xs text-slate-500">Aluna há 2 anos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-textMain dark:bg-slate-950 text-white pt-16 sm:pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-12 sm:mb-16">
+                <!-- Brand -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                            <i class="bi bi-heart-pulse-fill text-white"></i>
+                        </div>
+                        <span class="text-xl font-extrabold">+Pilates</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Transformando vidas através do movimento consciente. Saúde, bem-estar e inclusão em um só lugar.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Links Úteis</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li><a href="#about" class="hover:text-primary transition-colors">Sobre Nós</a></li>
+                        <li><a href="#services" class="hover:text-primary transition-colors">Horários</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Dúvidas Frequentes</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Contato</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
+                            <span>Av. Central, 1234 - Bairro Nobre<br>São Paulo, SP</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="bi bi-telephone-fill text-primary"></i>
+                            <span>(11) 99999-9999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="bi bi-envelope-fill text-primary"></i>
+                            <span>contato@studiomaispilates.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-slate-400 text-sm mb-4">Receba dicas de saúde e alongamento.</p>
+                    <form class="flex gap-2" onsubmit="return false;">
+                        <input type="email" placeholder="Seu e-mail" class="bg-slate-800 border-none rounded-lg px-4 py-2 w-full text-sm focus:ring-2 focus:ring-primary focus:outline-none">
+                        <button type="submit" class="bg-primary px-4 py-2 rounded-lg hover:bg-orange-500 transition-colors">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-xs sm:text-sm">
+                <p>© 2024 Studio +Pilates Health Center. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-6 right-6 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-40" aria-label="WhatsApp">
+        <i class="bi bi-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-24 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all opacity-0 pointer-events-none z-40" aria-label="Voltar ao topo">
+        <i class="bi bi-arrow-up text-xl"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Verifica preferência salva
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            darkModeToggle.innerHTML = '<i class="bi bi-sun-fill text-xl text-slate-600 dark:text-slate-400"></i>';
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                darkModeToggle.innerHTML = '<i class="bi bi-sun-fill text-xl text-slate-600 dark:text-slate-400"></i>';
+            } else {
+                localStorage.theme = 'light';
+                darkModeToggle.innerHTML = '<i class="bi bi-moon-stars-fill text-xl text-slate-600 dark:text-slate-400"></i>';
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Fecha menu ao clicar fora
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+                backToTop.classList.add('opacity-100');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observa elementos com fade-in
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Contador de scroll suave
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
